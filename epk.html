@@ -9,8 +9,19 @@
     <meta name="keywords" content="">
 	<meta name="robots" content="noindex">
     
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Pinyon+Script" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles-merged.css">
+    <!-- Update by Claude (2026-12-17): preload hero background image so it shows sooner -->
+    <link rel="preload" as="image" href="img_epk/faridbenmiles-live-grey-1600.webp">
+    <!-- Update by Claude (2026-12-17): Google Fonts now hosted on the site (faster, no request to Google = GDPR). Old link kept below, disabled:
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Pinyon+Script" rel="stylesheet"> -->
+    <link rel="preload" href="fonts/open-sans/open-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+      @font-face{font-family:'Open Sans';font-style:normal;font-weight:400;font-stretch:100%;font-display:swap;src:url(fonts/open-sans/open-sans-latin-var.woff2) format('woff2')}
+      @font-face{font-family:'Open Sans';font-style:normal;font-weight:700;font-stretch:100%;font-display:swap;src:url(fonts/open-sans/open-sans-latin-var.woff2) format('woff2')}
+      @font-face{font-family:'Pinyon Script';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/pinyon-script/pinyon-script-latin.woff2) format('woff2')}
+    </style>
+    <!-- Update by Claude (2026-12-17): lighter EPK-only template CSS (90 KB instead of 340 KB). Old link kept, disabled:
+    <link rel="stylesheet" href="css/styles-merged.css"> -->
+    <link rel="stylesheet" href="css/epk-merged.min.css">
     <link rel="stylesheet" href="css/style.min.css">
 	<link rel="stylesheet" type="text/css" href="css/fontawesome.css">
 
@@ -18,6 +29,25 @@
       <script src="js/vendor/html5shiv.min.js"></script>
       <script src="js/vendor/respond.min.js"></script>
     <![endif]-->
+    <!-- Update by Claude (2026-12-17): keep image proportions now that images have width/height attributes -->
+    <style>.probootstrap-block-image figure img,.menus li .image img,#img-round{height:auto}</style>
+    <!-- Update by Claude (2026-12-17): long Bandcamp address can wrap on phones (it made the page wider than the screen) -->
+    <style>.musicdiv .price a{overflow-wrap:anywhere}</style>
+    <!-- Update by Claude (2026-12-17): banner text moved to the bottom of the image (Farid's request) -->
+    <style>
+      .flexslider .slides>li{position:relative}
+      .flexslider .slides>li>.container{position:absolute;left:0;right:0;bottom:50px}
+      .flexslider .probootstrap-slider-text{margin-top:0!important}
+      @media (max-width:480px){.flexslider .slides>li>.container{bottom:30px}}
+    </style>
+    <!-- Update by Claude (2026-12-17): styles + script for the click-to-play YouTube video -->
+    <style>
+      .yt-facade{padding:0;border:0;cursor:pointer;background:#000;overflow:hidden}
+      .yt-facade img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9;transition:opacity .2s}
+      .yt-facade:hover img,.yt-facade:focus img{opacity:1}
+      .yt-play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;background:#e00;border-radius:12px}
+      .yt-play:after{content:"";position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent #fff}
+    </style>
   </head>
   <body>
     
@@ -52,7 +82,8 @@
 
     <section class="flexslider" data-section="welcome">
       <ul class="slides">
-        <li style="background-image: url(img_epk/faridbenmiles-live-grey.webp)" class="overlay" data-stellar-background-ratio="0.5">
+        <!-- Update by Claude (2026-12-17): background image resized to 1600px WebP (faridbenmiles-live-grey.webp -> faridbenmiles-live-grey-1600.webp) for faster loading -->
+        <li style="background-image: url(img_epk/faridbenmiles-live-grey-1600.webp)" class="overlay" data-stellar-background-ratio="0.5">
           <div class="container">
             <div class="row">
               <div class="col-md-8 col-md-offset-2">
@@ -87,7 +118,8 @@
 				<div class="probootstrap-heading dark">
 					<h1 class="primary-heading">In Short</h1>
 					<h3 class="secondary-heading">Farid Ben Miles</h3>
-					<p><img src="img_epk/fbm-portrait2.webp" alt="Farid Ben Miles - Portrait" class="img-responsive" id="img-round"></p>
+					<!-- Update by Claude (2026-12-17): image lazy-loaded, size given (no layout jump) -->
+					<p><img loading="lazy" decoding="async" width="640" height="640" src="img_epk/fbm-portrait2.webp" alt="Farid Ben Miles - Portrait" class="img-responsive" id="img-round"></p>
 					<p>
 						<b>ROOTS:</b> France • Algeria</br>
 						<b>HOME:</b> Dresden, Germany</br>
@@ -153,8 +185,13 @@
 						
 					</p>
 					<p>
+						<!-- Update by Claude (2026-12-17): YouTube player loads only on click (saves ~1 MB of YouTube scripts on page load). Old iframe:
+						<iframe class="video" src="https://www.youtube.com/embed/veKXb-ukcHE?si=ffoTAYUnStver4nV" loading="lazy" allowfullscreen></iframe> -->
 						<div class="video-container">
-							<iframe class="video" src="https://www.youtube.com/embed/veKXb-ukcHE?si=ffoTAYUnStver4nV" loading="lazy" allowfullscreen></iframe>
+							<button type="button" class="video yt-facade" data-yt="veKXb-ukcHE" aria-label="Play video: Farid Ben Miles live">
+								<img src="https://i.ytimg.com/vi/veKXb-ukcHE/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+								<span class="yt-play" aria-hidden="true"></span>
+							</button>
 						</div>
 						<a href="https://youtu.be/MgmtLha9mLQ" class="probootstrap-custom-link link-sm mt10" id="newvideolink" target="_blank"><b><i class="fa fa-youtube icon"></i> [NEW LIVE - 09.2026]</b> BANFF Film Festival in Leipzig (40 min)</a>
 					</p>
@@ -210,7 +247,8 @@
 	
 	
 	<!-- Added Section -->
-	<section class="probootstrap-section-bg overlay" style="background-image: url(img_epk/faridbenmiles.webp);" data-stellar-background-ratio="0.5" data-section="specialties">
+	<!-- Update by Claude (2026-12-17): background image resized to 1600px WebP (faridbenmiles.webp -> faridbenmiles-1600.webp) for faster loading -->
+	<section class="probootstrap-section-bg overlay" style="background-image: url(img_epk/faridbenmiles-1600.webp);" data-stellar-background-ratio="0.5" data-section="specialties">
       <div class="container">
         <div class="row">
           <div class="col-md-12 text-center probootstrap-animate">
@@ -304,7 +342,8 @@
 			<b>[2013-2017]</b> Globetrotter (Worlwide)</br>
 			<!--<b>[2004-2013]</b> Works as side guitarist (FRA)</br>
 			<b>[1992]</b> Start of the Guitar Journey (FRA)</br>-->
-		    <p><img src="img_epk/faridbenmiles-about.webp" alt="Farid Ben Miles" class="img-responsive"></p>
+		    <!-- Update by Claude (2026-12-17): image lazy-loaded, size given (no layout jump) -->
+		    <p><img loading="lazy" decoding="async" width="700" height="428" src="img_epk/faridbenmiles-about.webp" alt="Farid Ben Miles" class="img-responsive"></p>
 			<p class=""><a href="https://www.dropbox.com/sh/dc941ycfijkkivn/AAAabp7kxiKK7DCkMEfTdB3aa?dl=0" class="probootstrap-custom-link link-sm" target="_blank">More Photos</a></p>
 			
           </div>
@@ -316,7 +355,8 @@
 	 
 	 
 	 
-    <section class="probootstrap-section-bg overlay" style="background-image: url(img_epk/fbm-video-bg.webp);" data-stellar-background-ratio="0.5" data-section="specialties">
+    <!-- Update by Claude (2026-12-17): background image resized to 1600px WebP (fbm-video-bg.webp -> fbm-video-bg-1600.webp) for faster loading -->
+    <section class="probootstrap-section-bg overlay" style="background-image: url(img_epk/fbm-video-bg-1600.webp);" data-stellar-background-ratio="0.5" data-section="specialties">
       <div class="container">
         <div class="row">
           <div class="col-md-12 text-center probootstrap-animate">
@@ -337,7 +377,8 @@
             <ul class="menus">
 				<h2>Full Live Videos [Unlisted]</h2>
               <li>
-                <figure class="image"><a href="https://www.youtube.com/watch?v=MgmtLha9mLQ" title="Farid Ben Miles - Full Live at BANFF" target="_blank"><img src="img_epk/fbm-banff.jpg" alt="Farid Ben Miles - Live at BANFF Film Festival" class="imgdl"></a></figure>
+                <!-- Update by Claude (2026-12-17): image lazy-loaded, size given (no layout jump) -->
+                <figure class="image"><a href="https://www.youtube.com/watch?v=MgmtLha9mLQ" title="Farid Ben Miles - Full Live at BANFF" target="_blank"><img loading="lazy" decoding="async" width="160" height="90" src="img_epk/fbm-banff.jpg" alt="Farid Ben Miles - Live at BANFF Film Festival" class="imgdl"></a></figure>
                 <div class="text">
                   <span class="price"><a href="https://www.youtube.com/watch?v=MgmtLha9mLQ" target="_blank">Watch</a></span>
                   <h3>BANFF Mountain Film Festival [40 min]</h3>
@@ -345,7 +386,8 @@
                 </div>
               </li>
               <li>
-                <figure class="image"><a href="https://www.youtube.com/watch?v=RYWOYCogP6E" title="Farid Ben Miles - Full Live at Nacht der Kunst Leipzig" target="_blank"><img src="img_epk/fbm-nachtderkunst.jpg" alt="Farid Ben Miles - Live at Nacht der Kunst Leipzig" class="imgdl"></a></figure>
+                <!-- Update by Claude (2026-12-17): image lazy-loaded, size given (no layout jump) -->
+                <figure class="image"><a href="https://www.youtube.com/watch?v=RYWOYCogP6E" title="Farid Ben Miles - Full Live at Nacht der Kunst Leipzig" target="_blank"><img loading="lazy" decoding="async" width="160" height="90" src="img_epk/fbm-nachtderkunst.jpg" alt="Farid Ben Miles - Live at Nacht der Kunst Leipzig" class="imgdl"></a></figure>
                 <div class="text">
                   <span class="price"><a href="https://www.youtube.com/watch?v=RYWOYCogP6E" target="_blank">Watch</a></span>
                   <h3>Nacht der Kunst Leipzig [50 min]</h3>
@@ -353,7 +395,8 @@
                 </div>
               </li>
               <li>
-                <figure class="image"><a href="https://www.youtube.com/watch?v=ZXtPxaYZUeo" title="Farid Ben Miles - Live in Paris" target="_blank"><img src="img_epk/fbm-bellevilloise.jpg" alt="Farid Ben Miles - Live at La Bellevilloise" class="imgdl"></a></figure>
+                <!-- Update by Claude (2026-12-17): image lazy-loaded, size given (no layout jump) -->
+                <figure class="image"><a href="https://www.youtube.com/watch?v=ZXtPxaYZUeo" title="Farid Ben Miles - Live in Paris" target="_blank"><img loading="lazy" decoding="async" width="160" height="90" src="img_epk/fbm-bellevilloise.jpg" alt="Farid Ben Miles - Live at La Bellevilloise" class="imgdl"></a></figure>
                 <div class="text">
                   <span class="price"><a href="https://www.youtube.com/watch?v=ZXtPxaYZUeo" target="_blank">Watch</a></span>
                   <h3>"Going Overseas" Tour [65 min]</h3>
@@ -366,7 +409,8 @@
             <ul class="menus">
 				<h2>Live Extracts [Public]</h2>
               <li>
-                <figure class="image"><a href="https://www.youtube.com/watch?v=aE78k1sTOSk" title="Farid Ben Miles - Tree Song" target="_blank"><img src="img_epk/fbm-treesong.jpg" alt="Farid Ben Miles - Tree Song" class="imgdl"></a></figure>
+                <!-- Update by Claude (2026-12-17): image lazy-loaded, size given (no layout jump) -->
+                <figure class="image"><a href="https://www.youtube.com/watch?v=aE78k1sTOSk" title="Farid Ben Miles - Tree Song" target="_blank"><img loading="lazy" decoding="async" width="160" height="90" src="img_epk/fbm-treesong.jpg" alt="Farid Ben Miles - Tree Song" class="imgdl"></a></figure>
                 <div class="text">
                   <span class="price"><a href="https://www.youtube.com/watch?v=aE78k1sTOSk" target="_blank">Watch</a></span>
                   <h3>"Tree Song" - Farid Ben Miles</h3>
@@ -374,7 +418,8 @@
                 </div>
               </li>
               <li>
-                <figure class="image"><a href="https://www.youtube.com/watch?v=Rv3SRhQrX5c" title="Farid Ben Miles - Tradivan" target="_blank"><img src="img_epk/fbm-tradivan.jpg" alt="Farid Ben Miles - Tradivan" class="imgdl"></a></figure>
+                <!-- Update by Claude (2026-12-17): image lazy-loaded, size given (no layout jump) -->
+                <figure class="image"><a href="https://www.youtube.com/watch?v=Rv3SRhQrX5c" title="Farid Ben Miles - Tradivan" target="_blank"><img loading="lazy" decoding="async" width="160" height="90" src="img_epk/fbm-tradivan.jpg" alt="Farid Ben Miles - Tradivan" class="imgdl"></a></figure>
                 <div class="text">
                   <span class="price"><a href="https://www.youtube.com/watch?v=Rv3SRhQrX5c" target="_blank">Watch</a></span>
                   <h3>"Tradivan" - Farid Ben Miles</h3>
@@ -382,7 +427,8 @@
                 </div>
               </li>
               <li>
-                <figure class="image"><a href="https://www.youtube.com/watch?v=SbUtBtzo9Qg" title="Farid Ben Miles - Going Overseas" target="_blank"><img src="img_epk/fbm-goingoverseas.jpg" alt="Farid Ben Miles - Going Overseas" class="imgdl"></a></figure>
+                <!-- Update by Claude (2026-12-17): image lazy-loaded, size given (no layout jump) -->
+                <figure class="image"><a href="https://www.youtube.com/watch?v=SbUtBtzo9Qg" title="Farid Ben Miles - Going Overseas" target="_blank"><img loading="lazy" decoding="async" width="160" height="90" src="img_epk/fbm-goingoverseas.jpg" alt="Farid Ben Miles - Going Overseas" class="imgdl"></a></figure>
                 <div class="text">
                   <span class="price"><a href="https://www.youtube.com/watch?v=SbUtBtzo9Qg" target="_blank">Watch</a></span>
                   <h3>"Going Overseas" - Farid Ben Miles</h3>
@@ -396,7 +442,8 @@
       </div>
     </section>
 	
-	<section class="probootstrap-section-bg overlay" style="background-image: url(img_epk/fbm-photo.webp);"  data-stellar-background-ratio="0.5" data-section="events">
+	<!-- Update by Claude (2026-12-17): background image resized to 1600px WebP (fbm-photo.webp -> fbm-photo-1600.webp) for faster loading -->
+	<section class="probootstrap-section-bg overlay" style="background-image: url(img_epk/fbm-photo-1600.webp);"  data-stellar-background-ratio="0.5" data-section="events">
       <div class="container">
         <div class="row">
           <div class="col-md-12 text-center probootstrap-animate">
@@ -413,7 +460,8 @@
 	  <div class="row">
 			<div class="col-md-6 col-sm-4 probootstrap-animate col-fbm">
             <div class="probootstrap-block-image photosectionwidth">
-              <figure><a href="https://www.dropbox.com/sh/dc941ycfijkkivn/AAAabp7kxiKK7DCkMEfTdB3aa?dl=0" class="link-sm" rel="nofollow" title="Photos from Farid Ben Miles" target="_blank"><img src="img_epk/fbm-photos.webp" alt="FBM // Photos" class="imgdl"></a></figure>
+              <!-- Update by Claude (2026-12-17): image lazy-loaded, size given (no layout jump) -->
+              <figure><a href="https://www.dropbox.com/sh/dc941ycfijkkivn/AAAabp7kxiKK7DCkMEfTdB3aa?dl=0" class="link-sm" rel="nofollow" title="Photos from Farid Ben Miles" target="_blank"><img loading="lazy" decoding="async" width="700" height="700" src="img_epk/fbm-photos.webp" alt="FBM // Photos" class="imgdl"></a></figure>
               <div class="text">
                 <h3>My Photos</h3>
                 <p>A collection of photos are offered to you for the promotion of events.</p>
@@ -423,7 +471,8 @@
           </div>
           <div class="col-md-6 col-sm-4 probootstrap-animate col-fbm" >
             <div class="probootstrap-block-image photosectionwidth">
-              <figure><a href="img_epk/Farid-Ben-Miles-Technical-Rider.pdf" download class="link-sm" rel="nofollow" title="Farid Ben Miles - Technical Rider.pdf"><img src="img_epk/fbm-rider.webp" alt="FBM // Technical Rider" class="imgdl"></a></figure>
+              <!-- Update by Claude (2026-12-17): image lazy-loaded, size given (no layout jump) -->
+              <figure><a href="img_epk/Farid-Ben-Miles-Technical-Rider.pdf" download class="link-sm" rel="nofollow" title="Farid Ben Miles - Technical Rider.pdf"><img loading="lazy" decoding="async" width="700" height="700" src="img_epk/fbm-rider.webp" alt="FBM // Technical Rider" class="imgdl"></a></figure>
               <div class="text">
                 <h3>My Technical Rider</h3>
                 <p><!--This rider resumes the needs on stage for the concerts.<b>A new Rider to come in Spring 2027.</b><br>-->Average time of soundcheck: 30 min (max).</p>
@@ -435,7 +484,8 @@
       </div>
     </section>
 	
-	<section class="probootstrap-section-bg overlay" style="background-image: url(img_epk/fbm-music-bg.webp);"  data-stellar-background-ratio="0.5"  data-section="menu">
+	<!-- Update by Claude (2026-12-17): background image resized to 1600px WebP (fbm-music-bg.webp -> fbm-music-bg-1600.webp) for faster loading -->
+	<section class="probootstrap-section-bg overlay" style="background-image: url(img_epk/fbm-music-bg-1600.webp);"  data-stellar-background-ratio="0.5"  data-section="menu">
       <div class="container">
         <div class="row">
           <div class="col-md-12 text-center probootstrap-animate">
@@ -471,7 +521,8 @@
       </div>
     </section>
 	
-    <section class="probootstrap-section-bg overlay" style="background-image: url(img_epk/fbm-press.webp);"  data-stellar-background-ratio="0.5" data-section="reservation">
+    <!-- Update by Claude (2026-12-17): background image resized to 1600px WebP (fbm-press.webp -> fbm-press-1600.webp) for faster loading -->
+    <section class="probootstrap-section-bg overlay" style="background-image: url(img_epk/fbm-press-1600.webp);"  data-stellar-background-ratio="0.5" data-section="reservation">
       <div class="container">
         <div class="row">
           <div class="col-md-12 text-center probootstrap-animate">
@@ -489,7 +540,8 @@
 		<div class="row">
 			<div class="col-md-4 col-sm-4 probootstrap-animate">
             <div class="probootstrap-block-image">
-              <figure><a href="https://www.dresdner.nu/reviews/Die-Finalisten-der-Dresdner-Miniaturen-ueberzeugen-mit-originellen-Kurzgeschichten.6458F9D8.159C.html.php" class="link-sm" title="Press // Dresdner Miniaturen" target="_blank"><img src="img_epk/dresdnerminiaturen.png" alt="Press // Dresdner schmalfilmtage" class="imgdl"></a></figure>
+              <!-- Update by Claude (2026-12-17): image lazy-loaded, size given (no layout jump), converted to WebP -->
+              <figure><a href="https://www.dresdner.nu/reviews/Die-Finalisten-der-Dresdner-Miniaturen-ueberzeugen-mit-originellen-Kurzgeschichten.6458F9D8.159C.html.php" class="link-sm" title="Press // Dresdner Miniaturen" target="_blank"><img loading="lazy" decoding="async" width="500" height="281" src="img_epk/dresdnerminiaturen.webp" alt="Press // Dresdner schmalfilmtage" class="imgdl"></a></figure>
               <div class="text">
                 <span class="date">Mai 8, 2023</span>
                 <h3><a href="https://www.dresdner.nu/reviews/Die-Finalisten-der-Dresdner-Miniaturen-ueberzeugen-mit-originellen-Kurzgeschichten.6458F9D8.159C.html.php" class="link-sm" target="_blank">Dresdner Miniaturen // Review von Dresdner Magazin</a></h3>
@@ -499,10 +551,10 @@
               </div>
             </div>
 		</div>
-		<div class="row">
 			<div class="col-md-4 col-sm-4 probootstrap-animate">
             <div class="probootstrap-block-image">
-              <figure><a href="https://schmalfilmtage.de/rueckblick/wir-haben-kein-rezept/uebersicht/freitag/livevertonungswettbewerb/" class="link-sm" title="Press // Dresdner schmalfilmtage" target="_blank"><img src="img_epk/schmalfilmtage2022.jpg" alt="Press // Dresdner schmalfilmtage" class="imgdl"></a></figure>
+              <!-- Update by Claude (2026-12-17): image lazy-loaded, size given (no layout jump), converted to WebP -->
+              <figure><a href="https://schmalfilmtage.de/rueckblick/wir-haben-kein-rezept/uebersicht/freitag/livevertonungswettbewerb/" class="link-sm" title="Press // Dresdner schmalfilmtage" target="_blank"><img loading="lazy" decoding="async" width="700" height="394" src="img_epk/schmalfilmtage2022-700.webp" alt="Press // Dresdner schmalfilmtage" class="imgdl"></a></figure>
               <div class="text">
                 <span class="date">Juli 9, 2022</span>
                 <h3><a href="https://schmalfilmtage.de/rueckblick/wir-haben-kein-rezept/uebersicht/freitag/livevertonungswettbewerb/" class="link-sm" target="_blank">Dresdner Schmalfilmtage // Jurypreis</a></h3>
@@ -513,10 +565,10 @@
               </div>
             </div>
           </div>
-        <div class="row">
 			<div class="col-md-4 col-sm-4 probootstrap-animate">
             <div class="probootstrap-block-image">
-              <figure><a href="https://www.dresdner.nu/reviews/Aus-persoenlicher-Sicht-Ein-Kommentar-zum-Finale-des-sound-of-dresden.58DFFC66.478F.html.php" class="link-sm" title="Press // Sound of Dresden" target="_blank"><img src="img_epk/press-soundofdresden.jpg" alt="Press // Sound of Dresden" class="imgdl"></a></figure>
+              <!-- Update by Claude (2026-12-17): image lazy-loaded, size given (no layout jump), converted to WebP -->
+              <figure><a href="https://www.dresdner.nu/reviews/Aus-persoenlicher-Sicht-Ein-Kommentar-zum-Finale-des-sound-of-dresden.58DFFC66.478F.html.php" class="link-sm" title="Press // Sound of Dresden" target="_blank"><img loading="lazy" decoding="async" width="700" height="700" src="img_epk/press-soundofdresden.webp" alt="Press // Sound of Dresden" class="imgdl"></a></figure>
               <div class="text">
                 <span class="date">March 24, 2017</span>
                 <h3><a href="https://www.dresdner.nu/reviews/Aus-persoenlicher-Sicht-Ein-Kommentar-zum-Finale-des-sound-of-dresden.58DFFC66.478F.html.php" class="link-sm" target="_blank">Sound of Dresden // Public Award Winner</a></h3>
@@ -527,9 +579,13 @@
               </div>
             </div>
           </div>
+		</div>
+		<!-- Update by Claude (2026-12-17): fixed nested rows (press items were shifted and pushed the page wider than the phone screen) -->
+		<div class="row">
 		  <div class="col-md-4 col-sm-4 probootstrap-animate">
             <div class="probootstrap-block-image">
-              <figure><a href="https://www.hey-dresden.de/freizeit/konzerte/farid-ben-miles-konzertreview/" class="link-sm" title="Press // Hey Dresden" target="_blank"><img src="img_epk/press-heydresden.jpg" alt="Press // Hey Dresden" class="imgdl"></a></figure>
+              <!-- Update by Claude (2026-12-17): image lazy-loaded, size given (no layout jump), converted to WebP -->
+              <figure><a href="https://www.hey-dresden.de/freizeit/konzerte/farid-ben-miles-konzertreview/" class="link-sm" title="Press // Hey Dresden" target="_blank"><img loading="lazy" decoding="async" width="700" height="700" src="img_epk/press-heydresden.webp" alt="Press // Hey Dresden" class="imgdl"></a></figure>
               <div class="text">
                 <span class="date">April 21, 2016</span>
                 <h3><a href="https://www.hey-dresden.de/freizeit/konzerte/farid-ben-miles-konzertreview/" class="link-sm" target="_blank">Review of Farid Ben Miles' 1st concert</a></h3>
@@ -543,7 +599,8 @@
           </div>
           <div class="col-md-4 col-sm-4 probootstrap-animate">
             <div class="probootstrap-block-image">
-              <figure><a href="https://vimeo.com/226794784" class="link-sm" rel="nofollow" title="Press // WDR" target="_blank"><img src="img_epk/press-wdr.jpg" alt="Press // WDR" class="imgdl"></a></figure>
+              <!-- Update by Claude (2026-12-17): image lazy-loaded, size given (no layout jump), converted to WebP -->
+              <figure><a href="https://vimeo.com/226794784" class="link-sm" rel="nofollow" title="Press // WDR" target="_blank"><img loading="lazy" decoding="async" width="700" height="700" src="img_epk/press-wdr.webp" alt="Press // WDR" class="imgdl"></a></figure>
               <div class="text">
                 <span class="date">Dec 10, 2016</span>
                 <h3><a href="https://vimeo.com/226794784" class="link-sm" rel="nofollow" target="_blank">WDR TV Promotion</a></h3>
@@ -557,7 +614,8 @@
     </section>
 
 
-	<section class="probootstrap-section-bg overlay" style="background-image: url(img_epk/fbm-gigs.jpg);"  data-stellar-background-ratio="0.5" data-section="contact">
+	<!-- Update by Claude (2026-12-17): background image resized to 1600px WebP (fbm-gigs.jpg -> fbm-gigs-1600.webp) for faster loading -->
+	<section class="probootstrap-section-bg overlay" style="background-image: url(img_epk/fbm-gigs-1600.webp);"  data-stellar-background-ratio="0.5" data-section="contact">
       <div class="container">
         <div class="row">
           <div class="col-md-12 text-center probootstrap-animate">
@@ -827,10 +885,11 @@
 			<a href="mentions.html">Mentions légales</a>
           </div>
           <div class="col-md-4">
+            <!-- Update by Claude (2026-12-17): footer icons switched from icomoon (212 KB font) to Font Awesome (already loaded) -->
             <ul class="probootstrap-footer-social right">
-              <li><a href="https://youtube.com/faridbenmiles" target="_blank"><i class="icon-youtube"></i></a></li>
-              <li><a href="https://facebook.com/faridbenmiles" target="_blank"><i class="icon-facebook"></i></a></li>
-              <li><a href="https://instagram.com/faridbenmiles" target="_blank"><i class="icon-instagram"></i></a></li>
+              <li><a href="https://youtube.com/faridbenmiles" target="_blank"><i class="fa fa-youtube"></i></a></li>
+              <li><a href="https://facebook.com/faridbenmiles" target="_blank"><i class="fa fa-facebook"></i></a></li>
+              <li><a href="https://instagram.com/faridbenmiles" target="_blank"><i class="fa fa-instagram"></i></a></li>
             </ul>
           </div>
         </div>
@@ -839,8 +898,16 @@
 	
 	
 
+	<!-- Update by Claude (2026-12-17): replace the video thumbnail by the real YouTube player on click -->
+	<script>
+	document.querySelectorAll('.yt-facade').forEach(function(b){b.addEventListener('click',function(){
+	  var f=document.createElement('iframe');f.className='video';f.allow='autoplay; encrypted-media; fullscreen';f.allowFullscreen=true;
+	  f.title=b.getAttribute('aria-label');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1';b.replaceWith(f);});});
+	</script>
+    <!-- Update by Claude (2026-12-17): lighter EPK-only script (189 KB instead of 350 KB). Old scripts kept below, disabled:
     <script src="js/scripts.min.js"></script>
-    <script src="js/custom.min.js"></script>
+    <script src="js/custom.min.js"></script> -->
+    <script src="js/epk.min.js"></script>
 	<script src="js/lang-switch.js"></script>
 	<script defer src="js/toc-float.js"></script>
 

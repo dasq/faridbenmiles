@@ -49,7 +49,8 @@ document.addEventListener("DOMContentLoaded", function () {
 document.addEventListener("DOMContentLoaded", function () {
     const toc = document.getElementById("floating-toc");
     const toggleBtn = document.getElementById("toc-toggle");
-    const links = document.querySelectorAll("#floating-toc a");
+    // Update by Claude (2026-12-17): only in-page "#" links; WhatsApp/mail/phone links made querySelector crash (and must not be blocked)
+    const links = document.querySelectorAll('#floating-toc a[href^="#"]');
     const sections = [...links].map(link => document.querySelector(link.getAttribute("href")));
 
     // 🔹 Auto-highlight the active section
